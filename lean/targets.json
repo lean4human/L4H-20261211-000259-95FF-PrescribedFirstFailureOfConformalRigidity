@@ -24,6 +24,30 @@
           "value": "此题考察从第一阶起同时达到两端拉普拉斯特征值和最优值的连续区间，能否在任意指定的下一阶恰好终止。"
         }
       },
+      "review": {
+        "boundary_cases": "A weight can be zero and may disconnect the weighted support, so all zero eigenvalues after the first are retained. At the uppermost legal order both sums are the constant trace, so any requested failure there is impossible.",
+        "correspondence": {
+          "conclusion": "The same graph is rigid at every initial order through the prescribed one and admits a strict violation of one extremal inequality at the next order.",
+          "correspondence": "The increasing finite eigenvalue index omits just the first zero for the lower sum and takes the largest requested number for the upper sum. The weak inequalities assert the same two uniform optima as Definition 1.2.",
+          "definitions": "The target uses one ordered representative of each undirected edge, the closed normalized simplex of real weights, the unnormalized weighted Laplacian, and its increasing spectrum with multiplicity.",
+          "hypotheses": "For every positive integer the witness is a finite simple connected undirected graph with an edge and enough vertices for the next order to be legal.",
+          "reviewer": "site-review-jp-MLYO5eB2N2huHRtq0HlGRltm5uAAFx0oyL5Sj_j8",
+          "scope": "The original authors ask this in the first question on the page. The second question treats coexistence of two-rigidity with one-rigidity failure, and the third asks for a linear threshold for total rigidity.",
+          "source_statement": "The first question on printed page twenty of section nine asks whether an arbitrarily prescribed initial interval of rigidity can end in failure at the immediately following order."
+        },
+        "dependencies": "The frozen proposition depends on Mathlib graph, finite type, matrix and Hermitian spectrum definitions. Its symmetry proof is internal, and the cited neighboring theorem settles a separate question.",
+        "domains": "The prescribed order and graph size are natural numbers, vertices are finitely numbered, and each admissible edge coordinate is real and nonnegative with prescribed total weight.",
+        "evidence": {
+          "audit_sha256": "51f6d1014b0407a9b1f72d06179312e80977402c0639415d6c8dedfdc3b1aea3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e80501e0438535556dc2a92f6f268be01de54f8558648012b48b1ca817f843b4"
+        },
+        "nonvacuity": "The universal order range begins at one. The graph has an edge, the order bound makes every tested order legal, and uniform weights belong to the closed simplex.",
+        "preparer": "site-publication-d46b18884081183df249e0252809c145efe4e91e",
+        "reviewer": "site-review-jp-MLYO5eB2N2huHRtq0HlGRltm5uAAFx0oyL5Sj_j8",
+        "source_sha256": "98c3c46f0da8d659e32bb2aa21c7f7277e5edf18f8d96c7d3c552060783156ed",
+        "target_digest": "36152ce6ad58c0bb5fe8cfe4b461e96aefb3b9b0ec7b7f8e2d76e7180feadec9"
+      },
       "source": {
         "authors": [
           "Henrique Assumpção",
@@ -36,7 +60,7 @@
         "revision": "d46b18884081183df249e0252809c145efe4e91e",
         "sha256": "98c3c46f0da8d659e32bb2aa21c7f7277e5edf18f8d96c7d3c552060783156ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36152ce6ad58c0bb5fe8cfe4b461e96aefb3b9b0ec7b7f8e2d76e7180feadec9"
     }
   }
