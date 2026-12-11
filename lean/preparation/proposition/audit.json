@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest prescribed prefix starts at order one, and the next tested order in that case is two.",
+      "clause": "graph-and-quantifiers",
+      "conclusion": "An affirmative answer supplies a potentially different graph for each positive C and must establish every property in the graph witness.",
+      "definitions": "A simple graph on Fin n represents a finite simple undirected graph after choosing a numbering of its vertices.",
+      "dependencies": "The outer binders use Mathlib natural numbers and simple graphs, with the vertex numbering serving as a coordinate choice.",
+      "hypotheses": "The antecedent of the outer implication is one less than or equal to C, which restricts C to positive integer orders.",
+      "nonvacuity": "Positive natural numbers include one, and the graph type permits arbitrary finite orders through its existential index.",
+      "quantifiers": "For each positive natural number C, the order n and the graph G are chosen existentially inside the scope of that C.",
+      "scope_and_credit": "This is the quantifier order of the authors’ first explicit question on printed page twenty of section nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound on C and the strict upper bound on C plus one require at least three vertices and exclude empty and singleton vertex sets.",
+      "clause": "graph-domain-and-valid-order",
+      "conclusion": "The natural number inequality requiring C plus one to be less than n is equivalent to the displayed bound by n minus one.",
+      "definitions": "SimpleGraph supplies symmetric adjacency and excludes loops, and Fin n has exactly n vertices.",
+      "dependencies": "The graph and index conditions use adjacency, graph connectedness and natural number comparison in Mathlib.",
+      "hypotheses": "The source introduction assumes a connected graph with at least one edge, and Definition 1.2 restricts rigid orders to one through n minus one.",
+      "nonvacuity": "Numbered connected graphs with edges exist at every sufficiently large order, so the graph conditions and index restriction are jointly satisfiable.",
+      "quantifiers": "Connectedness, the existence of an adjacent pair, and the bound on the order all constrain the same existential graph.",
+      "scope_and_credit": "The graph domain comes from the paper’s introduction and the index bound comes from the authors’ Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates satisfy the nonnegative constraint, so the tested family includes weightings whose positive support is disconnected.",
+      "clause": "closed-weight-simplex",
+      "conclusion": "The Lean predicate encodes precisely the closed simplex used to test both extremal properties.",
+      "definitions": "The uniform assignment gives every edge weight one, and the cardinality on the right is the number of undirected edges.",
+      "dependencies": "The finite edge subtype has one increasing representative per undirected edge and supplies the index set for the sum.",
+      "hypotheses": "Valid weights have nonnegative real coordinates with total weight equal to the number of edges of the witness graph.",
+      "nonvacuity": "The all-ones assignment belongs to the simplex because summing one over the finite edge type gives its cardinality.",
+      "quantifiers": "The weight condition checks every edge coordinate of a real-valued assignment and constrains their one finite sum.",
+      "scope_and_credit": "The normalization and the all-ones convention come from printed page two of the cited version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing an edge orientation changes the signs of both factors, and a zero weight contributes a zero matrix.",
+      "clause": "weighted-laplacian",
+      "conclusion": "The entry formula is the sum of the weight times both incidence factors and gives the paper’s weighted Laplacian.",
+      "definitions": "The incidence coordinate is the difference of the two endpoint indicators, so its products give the entries of the endpoint outer product.",
+      "dependencies": "The matrix is real and symmetric by commutativity of its incidence products, as used in the subsequent Hermitian witness.",
+      "hypotheses": "In an undirected simple graph, the strict endpoint order and adjacency select a unique representative of every edge.",
+      "nonvacuity": "The graph has an edge, and the construction defines the matrix at the uniform weighting and at all simplex boundary weightings.",
+      "quantifiers": "The matrix formula sums once over every edge and defines an entry for every pair of vertices.",
+      "scope_and_credit": "The weighted endpoint outer-product formula is equation one on printed page one of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the weighted graph loses connectivity at the boundary, its extra zeros remain in the entries after the first one.",
+      "clause": "increasing-spectrum",
+      "conclusion": "The first entry is the mandatory zero and the subsequent entries retain their indices and multiplicities even when some equal zero.",
+      "definitions": "Reversing the descending Hermitian eigenvalue index gives increasing order with multiplicity, and the finite cast preserves the index value.",
+      "dependencies": "The target constructs the Hermitian witness from entry symmetry and reads the ordered spectrum through Mathlib’s Hermitian eigenvalues.",
+      "hypotheses": "For valid weights each outer product contributes a positive semidefinite matrix and annihilates the all-ones vertex vector.",
+      "nonvacuity": "The symmetric Laplacian has a full real spectrum with n entries, and the legal-order condition makes the first two indices available.",
+      "quantifiers": "For each weighting, the eigenvalue function takes every bounded vertex-sized spectral index in the increasing order.",
+      "scope_and_credit": "The increasing order and the meaning of nontrivial eigenvalues follow the paragraph before Definition 1.1 on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the selected entries are the second and the last eigenvalues, and at order n minus one both sums contain the full nontrivial spectrum.",
+      "clause": "spectral-sums",
+      "conclusion": "The Lean cutoffs correspond to paper indices two through k plus one and n minus k plus one through n, respectively.",
+      "definitions": "Zero-based indices from one through k give the smallest k nontrivial entries, and indices at least n minus k give the largest k entries.",
+      "dependencies": "The sums rely on the reversed Hermitian spectrum and the finite vertex-sized index type from the preceding definitions.",
+      "hypotheses": "At legal orders k ranges from one through n minus one, so both selections have exactly k terms.",
+      "nonvacuity": "At a valid order the selected ranges are populated and include every zero that occurs within those indexed ranges.",
+      "quantifiers": "For each order and weighting, the two finite sums select entries of the same full ordered spectrum.",
+      "scope_and_credit": "The two sums are those of Definition 1.2 at the bottom of printed page two and its explanation on printed page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed in both optimality comparisons, and simplex boundary weightings are subject to the same comparisons.",
+      "clause": "uniform-extrema",
+      "conclusion": "The first comparison bounds the test value above by the uniform lower-tail sum, while the second bounds the test value below by the uniform upper-tail sum.",
+      "definitions": "Rigidity is simultaneous global maximization of the smallest spectral sum and minimization of the largest spectral sum at uniform weights.",
+      "dependencies": "The predicate uses the two previously defined sums and the admissibility predicate on the same underlying graph.",
+      "hypotheses": "Both tested weightings satisfy the same nonnegativity and total-weight constraints, and the fixed order lies in the legal range.",
+      "nonvacuity": "Uniform weights are valid, so either universally quantified comparison can be tested by filling the other weighting with the uniform assignment.",
+      "quantifiers": "Both real edge weightings range independently over the closed simplex for each fixed valid order.",
+      "scope_and_credit": "Both inequality directions and the independent test weightings come directly from Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order C itself is included and the immediately following order is evaluated separately for failure.",
+      "clause": "initial-rigidity-prefix",
+      "conclusion": "Every order in that interval satisfies both uniform optimality conditions on the one graph.",
+      "definitions": "The initial interval runs over all integer orders from one through the prescribed order C, with the same rigidity predicate at each.",
+      "dependencies": "The interval is expressed through two natural number bounds and invokes the previously defined rigidity predicate.",
+      "hypotheses": "The graph and C satisfy the upper order bound, which ensures that every order in the initial interval is legal.",
+      "nonvacuity": "Since C is positive, the initial interval always includes the first order and has at least one rigidity requirement.",
+      "quantifiers": "The universal quantifier over k applies to one witness graph already chosen for the given positive C.",
+      "scope_and_credit": "This clause records the contiguous prefix in the authors’ first explicit question on printed page twenty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the final legal order both sums equal the admissible Laplacian trace, so that boundary cannot itself supply a strict violation.",
+      "clause": "strict-failure-at-the-next-order",
+      "conclusion": "The conclusion negates rigidity at the next order on the same graph that satisfies all of the previous rigidity requirements.",
+      "definitions": "At a legal order, failure is a lower-tail sum above its uniform value or an upper-tail sum below its uniform value.",
+      "dependencies": "Order legality removes failures due to the index range, and the real order identifies the negation of a weak comparison with a strict reversal.",
+      "hypotheses": "The positivity of C and the explicit bound by the graph order guarantee that C plus one satisfies both legality conditions.",
+      "nonvacuity": "The uniform weighting supplies the unused member of the pair of weights, so one strict violation witnesses failure of the conjunction.",
+      "quantifiers": "For the graph supplied at each C, failure at C plus one means some admissible edge weighting strictly violates one optimality bound.",
+      "scope_and_credit": "The failure condition is part of the authors’ first question, while the archived five-vertex result answers their second question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e80501e0438535556dc2a92f6f268be01de54f8558648012b48b1ca817f843b4",
+  "repository": "lean4human/L4H-20261211-000259-95FF-PrescribedFirstFailureOfConformalRigidity",
+  "reviewer_operation": "site-review-jp-MLYO5eB2N2huHRtq0HlGRltm5uAAFx0oyL5Sj_j8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target states the authors’ first explicit question on printed page twenty of section nine, with the finite simple connected graph convention and the endpoint Laplacian from page one and the normalized weight and spectral conventions from pages two and three. The audit covers the outer universal order, the graph witness and its legal indices, the full closed simplex, the order and multiplicity of the spectrum, both extremal sums and inequality directions, the entire initial prefix and failure at the next order. In that failure clause the order is valid by hypothesis, so negating rigidity specifies a strict violation by admissible weights. The archived result that gives a two-rigid graph failing at order one answers the authors’ separate second question.",
+  "source_digest": "98c3c46f0da8d659e32bb2aa21c7f7277e5edf18f8d96c7d3c552060783156ed",
+  "target_id": "proposition"
+}
